@@ -1,6 +1,6 @@
 # Projet 07 — Sécuriser un hôte Linux et ses conteneurs Docker
 
-> Module Sécurité des systèmes d'exploitation — ISMAGI
+> Sécurité des systèmes d'exploitation 
 
 ## Pourquoi ce projet ?
 
