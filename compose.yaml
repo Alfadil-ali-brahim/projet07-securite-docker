@@ -1,0 +1,59 @@
+name: projet07
+services:
+  app:
+    build: .
+    image: projet07/app:1.0
+    container_name: p07-app
+    user: "app"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 0.5
+    mem_limit: 128m
+    memswap_limit: 128m
+    pids_limit: 64
+    ports:
+      - "192.168.62.135:8080:8080"
+    volumes:
+      - app-data:/app/data
+      - ./config:/app/config:ro
+    networks:
+      - front
+      - back
+    restart: unless-stopped
+
+  backend:
+    image: projet07/app:1.0
+    pull_policy: never
+    container_name: p07-backend
+    user: "app"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    cpus: 0.25
+    mem_limit: 64m
+    memswap_limit: 64m
+    pids_limit: 32
+    networks:
+      - back
+    restart: unless-stopped
+
+networks:
+  front:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"
+  back:
+    driver: bridge
+    internal: true
+
+volumes:
+  app-data:
