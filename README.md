@@ -27,4 +27,3 @@ Je l'ai vérifié en essayant de « casser » les protections :
 
 ## Captures d'écran
 Toutes les preuves (configurations, tests et erreurs rencontrées) sont dans le dossier [Projet07-Captures](Projet07-Captures).
-Le rapport complet : [Rapport-Projet07.pdf](Rapport-Projet07.pdf)
